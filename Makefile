@@ -6,7 +6,7 @@ COBC = cobc
 #        ('strict column formatting')
 COBFLAGS = -free
 
-all: hello call_c call_c2 call_c3 call_c4
+all: hello call_c call_c2 call_c3 call_c4 hello2
 
 # Build minimal standalone COBOL program
 # -x flag tells cobc to build an executable
@@ -60,4 +60,22 @@ call_c4: call_c4.cob c_func4.o c_func4_def.cpy c_func4_call.cpy
 	$(COBC) $(COBFLAGS) -x call_c4.cob c_func4.o -o call_c4
 
 clean:
-	rm -f hello call_c call_c2 c_func.o c_func2.o call_c3 call_c4 c_func3.o c_func4.o
+	rm -f hello call_c call_c2 c_func.o c_func2.o call_c3 call_c4 c_func3.o c_func4.o main3.o hello2 hello2.c hello2.c.h hello2.c.l.h
+
+# Add to your Makefile
+
+# ---------------------------------------------
+# hello2: Translate .cob to .c, then compile with gcc
+# ---------------------------------------------
+
+# 1. Translate COBOL to C.
+# -C stops the process after generating C code.
+# -x ensures the generated C code includes the main() entry point.
+hello2.c: hello2.cob
+	$(COBC) $(COBFLAGS) -C -x hello2.cob
+
+# 2. Compile the generated C code directly using standard C compiler.
+# You must manually link the GnuCOBOL runtime library (-lcob).
+hello2: hello2.c
+	$(CC) hello2.c -lcob -o hello2
+

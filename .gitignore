@@ -1,5 +1,9 @@
 *.o
 hello
+hello2
+hello2.c
+hello2.c.h
+hello2.c.l.h
 call_c
 call_c2
 call_c3

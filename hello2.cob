@@ -1,0 +1,6 @@
+*> hello2.cob
+IDENTIFICATION DIVISION.
+PROGRAM-ID. HELLO2.
+PROCEDURE DIVISION.
+    DISPLAY 'Hello, World via C translation!'.
+    STOP RUN.
