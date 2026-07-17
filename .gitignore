@@ -1,4 +1,7 @@
 *.o
 hello
 call_c
+call_c2
+call_c3
+call_c4
 

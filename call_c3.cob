@@ -1,0 +1,19 @@
+*> call_c3.cob
+IDENTIFICATION DIVISION.
+PROGRAM-ID. CALLC3.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 VAL-A  BINARY-LONG VALUE 15.
+01 VAL-B  BINARY-LONG VALUE 27.
+01 RESULT BINARY-LONG.
+
+PROCEDURE DIVISION.
+    *> Pass arguments and capture the return value
+    CALL 'add_numbers' USING 
+        BY VALUE VAL-A 
+        BY VALUE VAL-B 
+        RETURNING RESULT.
+        
+    DISPLAY 'Result of 15 + 27 is: ' RESULT.
+    STOP RUN.
